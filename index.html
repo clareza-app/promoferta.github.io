@@ -69,11 +69,11 @@ function sincroniza(v){document.getElementById('busca').value=v;busca(v)}
 function atalho(v){sincroniza(v);document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
 const pedidos=new Set();
 function pedeProduto(t){if(!t||t.length<3||pedidos.has(t))return;pedidos.add(t);
-fetch('https://formsubmit.co/ajax/achadosdeverao@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({produto:t,_subject:'Pedido da vitrine: '+t,origem:'busca Achados de Verão'})}).catch(()=>{})}
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'438e9a42-d1b3-4f33-9d5f-43c7451a6163',subject:'Pedido da vitrine: '+t,produto:t})}).catch(()=>{})
 const salvo=sessionStorage.getItem('buscaVitrine');
 if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=norm(salvo)}
 function olharEstoque(btn){btn.outerHTML='<div class="spin"></div><b>Buscando no estoque…</b>';pedeProduto(termo);
-setTimeout(()=>{location.href='mailto:achadosdeverao@muse.ai?subject='+encodeURIComponent('Pedido da vitrine: '+termo)+'&body='+encodeURIComponent('Procuro: '+termo)},600)}
+}
 render("Todos");
 setInterval(()=>{if(termo&&!P.some(x=>termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w)))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},15000);
 </script></body></html>

@@ -48,14 +48,17 @@ const P=[
 {n:"Escova desembaraçante marrom",c:"Cabelo pós-sol",b:"Desembaraça sem quebrar, por preço de troco.",k:"Escolha a cor marrom na variação.",p:"R$ 12,00",img:"https://mms.img.susercontent.com/br-11134207-820lc-mvls8q0ynw1uab",l:"https://s.shopee.com.br/5frSkm6ElE"},
 {n:"Chapéu Virginia palha caramelo",c:"Praia",b:"O chapéu que todo mundo procura para a praia.",k:"Confira a cor caramelo e o tamanho.",p:"R$ 58,90",img:"https://mms.img.susercontent.com/br-11134207-820l6-mriu1i2hklqf1b",l:"https://s.shopee.com.br/AKdHuEX0GN"},
 {n:"Kit Gloss Franciny Ehlke",c:"Praia",b:"Brilho de verão para fechar o look.",k:"Confira quantos gloss vêm no kit.",p:"R$ 39,99",img:"https://mms.img.susercontent.com/sg-11134201-7rdx9-m1hdyejmzzw614",l:"https://s.shopee.com.br/40jEN4rrZa"},
-{n:"Óculos oval tartaruga",c:"Praia",b:"O retrô que combina com qualquer look de verão.",k:"Confira cor e medidas no anúncio.",p:"R$ 15,99",img:"https://mms.img.susercontent.com/sg-11134201-825b4-mum7bzxmbcw212",l:"https://s.shopee.com.br/1gLJatKJxo"}];
+{n:"Óculos oval tartaruga",c:"Praia",b:"O retrô que combina com qualquer look de verão.",k:"Confira cor e medidas no anúncio.",p:"R$ 15,99",img:"https://mms.img.susercontent.com/sg-11134201-825b4-mum7bzxmbcw212",l:"https://s.shopee.com.br/1gLJatKJxo"},
+{n:"Canga de Praia Estampada Lenço Saída de Praia",c:"Praia",b:"",k:"",p:"R$ 34,99",img:"https://down-br.img.susercontent.com/file/br-11134207-7r98o-m4l2xrj583sl3b",l:"https://s.shopee.com.br/60UJapr1EU"},
+{n:"Canga Praia Feminina Grande Pareô Multiformas",c:"Praia",b:"",k:"",p:"R$ 32,20",img:"https://down-br.img.susercontent.com/file/br-11134207-820lc-mt2o1zcs7f2dd9",l:"https://s.shopee.com.br/AUwix7Ls7E"},
+{n:"Canga de Praia Pareô Feminina Estampada Verão",c:"Praia",b:"",k:"",p:"R$ 38,87",img:"https://down-br.img.susercontent.com/file/br-11134207-820lz-mra4jwbvm29yb9",l:"https://s.shopee.com.br/8poUy4JQSh"}];
 const cats=["Todos",...new Set(P.map(x=>x.c))];
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&(x.n+' '+x.c).toLowerCase().includes(termo)).map(x=>`
 <a class="card" href="${x.l}" target="_blank" rel="sponsored noopener" onclick="avisa()">
 <img loading="lazy" src="${x.img}" alt="${x.n}">
 <div class="body"><div class="name">${x.n}</div><span class="tag">${x.c}</span>
-<div class="price">${x.p}</div><span class="btn">Comprar agora</span></div></a>`).join('');if(!lista&&termo)pedeProduto(termo);grid.innerHTML=lista||`<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><div class="spin"></div><b style="font-size:18px">Buscando “${termo}” no estoque…</b><p style="color:#666">Aguarde um instante, estamos separando as melhores opções para você.</p><a href="mailto:achadosdeverao@muse.ai?subject=Pedido%20da%20vitrine:%20${encodeURIComponent(termo)}&body=Procuro:%20${encodeURIComponent(termo)}" style="display:inline-block;background:#ee4d2d;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 22px;margin-top:6px">Dar uma olhada no estoque</a></div>`}
+<div class="price">${x.p}</div><span class="btn">Comprar agora</span></div></a>`).join('');if(!lista&&termo)pedeProduto(termo);grid.innerHTML=lista||`<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><b style="font-size:18px">Ainda não temos “${termo}” aqui</b><p style="color:#666">Quer que a gente procure para você?</p><a href="mailto:achadosdeverao@muse.ai?subject=Pedido%20da%20vitrine:%20${encodeURIComponent(termo)}&body=Procuro:%20${encodeURIComponent(termo)}" style="display:inline-block;background:#ee4d2d;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 22px;margin-top:6px"onclick="this.outerHTML='<div class=spin></div><b>Buscando no estoque…</b>'">Dar uma olhada no estoque</a></div>`}
 chips.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" onclick="filtra(this,'${c}')">${c}</button>`).join('');
 function filtra(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');catAtual=c;render(c)}
 function avisa(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)}
@@ -69,5 +72,5 @@ fetch('https://formsubmit.co/ajax/achadosdeverao@muse.ai',{method:'POST',headers
 const salvo=sessionStorage.getItem('buscaVitrine');
 if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=salvo.toLowerCase()}
 render("Todos");
-setInterval(()=>{if(termo&&!P.some(x=>(x.n+' '+x.c).toLowerCase().includes(termo))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},60000);
+setInterval(()=>{if(termo&&!P.some(x=>(x.n+' '+x.c).toLowerCase().includes(termo))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},15000);
 </script></body></html>

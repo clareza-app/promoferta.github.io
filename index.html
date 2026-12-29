@@ -14,7 +14,7 @@
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}
 .chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
 .chip.on{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
-.banner{margin:10px 12px 2px;background:linear-gradient(100deg,#ff8a00,#ee4d2d);color:#fff;border-radius:12px;padding:14px 16px}
+.hero{margin:10px 12px 2px;background:linear-gradient(120deg,#ff8a00,#ee4d2d);color:#fff;border-radius:16px;padding:26px 18px;text-align:center}.hero h1{font-size:26px;margin:0 0 6px}.hero p{margin:0 0 16px;opacity:.95;font-size:14px}.bigsearch{display:flex;background:#fff;border-radius:999px;padding:4px;max-width:560px;margin:auto}.bigsearch input{flex:1;border:0;outline:none;padding:10px 14px;font-size:15px;border-radius:999px;min-width:0}.bigsearch button{background:#ee4d2d;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}.sugestoes{margin-top:14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:13px}.sugestoes button{background:#ffffff2b;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 .banner b{font-size:19px;display:block}.banner span{font-size:13px;opacity:.95}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 16px;max-width:1100px;margin:auto}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:12px}}
@@ -32,7 +32,9 @@ footer{padding:16px 14px 30px;color:#888;font-size:12px;text-align:center;line-h
 <div class="top"><div class="logo">Achados de Verão<small>Links de afiliado · comissão sem custo extra para você</small></div>
 <input id="busca" class="search" style="border:0;width:100%;outline:none" placeholder="🔍 Buscar produto: protetor, chapéu, gloss…" oninput="busca(this.value)"></div>
 <div class="chips" id="chips"></div>
-<div class="banner"><b>Verão sem perrengue ☀️</b><span>Toque no produto e confira a oferta. Ela abre em outra aba e esta vitrine fica aqui para você voltar.</span></div>
+<div class="hero"><h1>O que você procura para o seu verão?</h1><p>Digite o que você quer. A gente acha a oferta para você.</p>
+<div class="bigsearch"><input id="busca2" placeholder="Ex.: protetor solar, chapéu de praia, gloss…" oninput="sincroniza(this.value)"><button onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Buscar</button></div>
+<div class="sugestoes"><span>Em alta:</span><button onclick="atalho('protetor')">Protetor solar</button><button onclick="atalho('chapéu')">Chapéu de praia</button><button onclick="atalho('elseve')">Cabelo pós-sol</button><button onclick="atalho('gloss')">Gloss</button></div></div>
 <div class="grid" id="grid"></div>
 <footer>Preço, estoque, frete e variações são da loja e podem mudar. Confira no anúncio antes de comprar.<br>Seleção revisada em 29/12/2026 · A compra finaliza na Shopee.</footer>
 <div id="toast">Oferta aberta em outra aba. Volta aqui para seguir escolhendo.</div>
@@ -59,5 +61,7 @@ function filtra(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.
 function avisa(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)}
 let catAtual="Todos",termo="";
 function busca(v){termo=v.toLowerCase();render(catAtual)}
+function sincroniza(v){document.getElementById('busca').value=v;busca(v)}
+function atalho(v){sincroniza(v);document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
 render("Todos");
 </script></body></html>

@@ -26,7 +26,7 @@
 .price{color:#ee4d2d;font-size:19px;font-weight:900;margin-top:auto}
 .btn{background:#ee4d2d;color:#fff;text-align:center;font-weight:800;font-size:13.5px;border-radius:7px;padding:9px 4px}
 footer{padding:16px 14px 30px;color:#888;font-size:12px;text-align:center;line-height:1.6}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#166534;color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;transition:transform .3s;z-index:9;text-align:center;max-width:92vw;box-shadow:0 12px 30px #0005;font-size:14px}
+.spin{width:42px;height:42px;margin:0 auto 14px;border:5px solid #ffe0d6;border-top-color:#ee4d2d;border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#166534;color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;transition:transform .3s;z-index:9;text-align:center;max-width:92vw;box-shadow:0 12px 30px #0005;font-size:14px}
 #toast.show{transform:translate(-50%,0)}
 </style></head><body>
 <div class="top"><div class="logo">Achados de Verão<small>Links de afiliado · comissão sem custo extra para você</small></div>
@@ -55,7 +55,7 @@ function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&(x.n+' 
 <a class="card" href="${x.l}" target="_blank" rel="sponsored noopener" onclick="avisa()">
 <img loading="lazy" src="${x.img}" alt="${x.n}">
 <div class="body"><div class="name">${x.n}</div><span class="tag">${x.c}</span>
-<div class="price">${x.p}</div><span class="btn">Comprar agora</span></div></a>`).join('');if(!lista&&termo)pedeProduto(termo);grid.innerHTML=lista||`<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><b style="font-size:18px">Ainda não temos “${termo}” aqui</b><p style="color:#666">Estamos buscando no estoque as melhores opções para você. Volta daqui a pouco que elas aparecem aqui.</p></div>`}
+<div class="price">${x.p}</div><span class="btn">Comprar agora</span></div></a>`).join('');if(!lista&&termo)pedeProduto(termo);grid.innerHTML=lista||`<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><div class="spin"></div><b style="font-size:18px">Buscando “${termo}” no estoque…</b><p style="color:#666">Aguarde um instante, estamos separando as melhores opções para você.</p></div>`}
 chips.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" onclick="filtra(this,'${c}')">${c}</button>`).join('');
 function filtra(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');catAtual=c;render(c)}
 function avisa(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)}

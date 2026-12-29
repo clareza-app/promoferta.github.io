@@ -66,5 +66,8 @@ function atalho(v){sincroniza(v);document.getElementById('grid').scrollIntoView(
 const pedidos=new Set();
 function pedeProduto(t){if(!t||t.length<3||pedidos.has(t))return;pedidos.add(t);
 fetch('https://formsubmit.co/ajax/achadosdeverao@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({produto:t,_subject:'Pedido da vitrine: '+t,origem:'busca Achados de Verão'})}).catch(()=>{})}
+const salvo=sessionStorage.getItem('buscaVitrine');
+if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=salvo.toLowerCase()}
 render("Todos");
+setInterval(()=>{if(termo&&!P.some(x=>(x.n+' '+x.c).toLowerCase().includes(termo))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},60000);
 </script></body></html>

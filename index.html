@@ -54,7 +54,7 @@ const P=[
 {n:"Canga de Praia Pareô Feminina Estampada Verão",c:"Praia",b:"",k:"",p:"R$ 38,87",img:"https://down-br.img.susercontent.com/file/br-11134207-820lz-mra4jwbvm29yb9",l:"https://s.shopee.com.br/8poUy4JQSh"}];
 const cats=["Todos",...new Set(P.map(x=>x.c))];
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&(x.n+' '+x.c).toLowerCase().includes(termo)).map(x=>`
+function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w))).map(x=>`
 <a class="card" href="${x.l}" target="_blank" rel="sponsored noopener" onclick="avisa()">
 <img loading="lazy" src="${x.img}" alt="${x.n}">
 <div class="body"><div class="name">${x.n}</div><span class="tag">${x.c}</span>
@@ -63,14 +63,15 @@ chips.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" onclick="filt
 function filtra(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');catAtual=c;render(c)}
 function avisa(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)}
 let catAtual="Todos",termo="";
-function busca(v){termo=v.toLowerCase();render(catAtual)}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function busca(v){termo=norm(v.trim());render(catAtual)}
 function sincroniza(v){document.getElementById('busca').value=v;busca(v)}
 function atalho(v){sincroniza(v);document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
 const pedidos=new Set();
 function pedeProduto(t){if(!t||t.length<3||pedidos.has(t))return;pedidos.add(t);
 fetch('https://formsubmit.co/ajax/achadosdeverao@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({produto:t,_subject:'Pedido da vitrine: '+t,origem:'busca Achados de Verão'})}).catch(()=>{})}
 const salvo=sessionStorage.getItem('buscaVitrine');
-if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=salvo.toLowerCase()}
+if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=norm(salvo)}
 render("Todos");
-setInterval(()=>{if(termo&&!P.some(x=>(x.n+' '+x.c).toLowerCase().includes(termo))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},15000);
+setInterval(()=>{if(termo&&!P.some(x=>termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w)))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},15000);
 </script></body></html>
